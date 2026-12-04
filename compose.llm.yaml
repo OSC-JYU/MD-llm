@@ -6,8 +6,10 @@
 #
 # Profile llm: the Ollama consumer and an Ollama server (CPU; see the GPU note below). Pull a model
 # once: podman exec messydesk_ollama_1 ollama pull gemma3:4b
-# Profile llm-cloud: OpenAI, Azure OpenAI and Gemini consumers; set their keys in .env and the
-# Azure resource URL in providers/azure.json.
+# Profile llm-cloud: OpenAI, Azure OpenAI, CSC Aitta and Gemini consumers. OpenAI, Aitta and Gemini ask
+# each user for their own key (providers/*.json: api_key_source "user"), so they need no key here. Azure uses one
+# shared key: set AZURE_OPENAI_API_KEY in .env and the resource URL in providers/azure.json. For
+# local development you can use env keys for all three: set API_KEY_MODE=service and the keys in .env.
 
 services:
 
@@ -50,6 +52,7 @@ services:
       <<: *llm-env
       CONFIG_JSON_PATH: /llm/providers/openai.json
       DEV_URL: ""
+      API_KEY_MODE: ${API_KEY_MODE:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     volumes:
       - ../../MD-llm:/llm:ro,z
@@ -71,6 +74,22 @@ services:
     tmpfs:
       - /src/data:mode=1777
 
+  consumer-llm-aitta:
+    profiles: [llm-cloud]
+    image: localhost/messydesk/md-consumer:local
+    restart: unless-stopped
+    depends_on: [backend]
+    environment:
+      <<: *llm-env
+      CONFIG_JSON_PATH: /llm/providers/aitta.json
+      DEV_URL: ""
+      API_KEY_MODE: ${API_KEY_MODE:-}
+      AITTA_API_KEY: ${AITTA_API_KEY:-}
+    volumes:
+      - ../../MD-llm:/llm:ro,z
+    tmpfs:
+      - /src/data:mode=1777
+
   consumer-llm-gemini:
     profiles: [llm-cloud]
     image: localhost/messydesk/md-consumer:local
@@ -80,6 +99,7 @@ services:
       <<: *llm-env
       CONFIG_JSON_PATH: /llm/providers/gemini.json
       DEV_URL: ""
+      API_KEY_MODE: ${API_KEY_MODE:-}
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
     volumes:
       - ../../MD-llm:/llm:ro,z

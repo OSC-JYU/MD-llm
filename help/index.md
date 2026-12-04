@@ -8,13 +8,37 @@ your files. The same prompt can run on different models and providers, so you ca
 1. Pick a text or an image (or a set of them) and open **Crunchers**.
 2. Choose **AI prompts**.
 3. Choose a **prompt**. Text prompts are offered for texts, image prompts for images.
-4. Choose a **model**. Only models that can read this kind of file are shown.
-5. Choose a **provider** if the model is available from several. The badges tell where your file
-   goes: *on-premise* stays on our servers, *external* is sent to the provider's cloud.
-6. Optionally set the temperature and the maximum answer length, then run.
+4. Choose a **provider**. The badges tell where your file goes: *on-premise* stays on our servers,
+   *external* is sent to the provider's cloud. Only providers that have a model for this kind of
+   file are shown.
+5. If the provider asks for **your API key** (OpenAI, Google Gemini and CSC Aitta do), enter it. See
+   [Your API key](#your-api-key).
+6. Choose a **model** of that provider. A provider with many models has a search box. If the same
+   model is available from other providers, a note tells which.
+7. Optionally set the temperature and the maximum answer length, then run.
 
 The answer appears as a new file next to the input: `<file name>.txt`, or `.json` for prompts
 with JSON output.
+
+## Your API key
+
+OpenAI, Google Gemini and CSC Aitta are used with your own account, so you bring your own API key
+(from platform.openai.com, Google AI Studio, or for Aitta your access token from
+aitta-auth.csc.fi/myToken, which needs a LUMI project). Enter it when you run a prompt.
+
+- The key is sent to MessyDesk only for your run and is kept **in memory only**. It is never saved
+  to a file, the database or a log, and your browser does not store it.
+- It is dropped when the run ends, is cancelled or is paused, and in any case after a few hours
+  without use. If MessyDesk is restarted while a run is waiting, the run fails with a message and
+  you start it again with your key.
+- If you resume a paused run you are asked for the key again.
+- You pay the provider yourself. Token limits of your service group apply as usual.
+
+Other providers (on-premise models, our own Azure resource) need no key from you.
+
+**CSC Aitta** runs open models on the LUMI supercomputer. A model that is not running yet is
+started first, which can take several minutes, and capacity is shared, so the run may fail with
+a time-out: try again later or choose another model. Your files are sent to CSC (Finland).
 
 ## Writing prompts
 

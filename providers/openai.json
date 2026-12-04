@@ -7,6 +7,7 @@
     "category": "generative",
     "location": "external",
     "access": "proprietary",
+    "api_key_source": "user",
     "external_tasks": "prompts",
     "params_help": {
       "temperature": {
@@ -120,8 +121,9 @@
     "store": false,
     "timeout_ms": 300000,
     "retry": {
-      "max_attempts": 5,
-      "initial_delay_ms": 1000
+      "max_attempts": 3,
+      "initial_delay_ms": 1000,
+      "requeue": false
     }
   },
   "help": "../help/index.md"
